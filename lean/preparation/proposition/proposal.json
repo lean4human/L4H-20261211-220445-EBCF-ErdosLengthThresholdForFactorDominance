@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For positive integers $x$ and $k$, write\n$$\nP(x,k)=\\prod_{i=1}^{k}(x+i)=u_k(x)v_k(x),\\qquad \\gcd(u_k(x),v_k(x))=1,\n$$",
+      "id": "product-index-and-domain",
+      "lean_fragment": "let consecutiveProduct (x k : ℕ) : ℕ :=\n  Finset.prod (Finset.Icc 1 k) (fun i => x + i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "P(x,k)=\\prod_{i=1}^{k}(x+i)=u_k(x)v_k(x),\\qquad \\gcd(u_k(x),v_k(x))=1,\n$$\nwhere $v_k(x)$ is the product of primes with exponent exactly one in $P(x,k)$, and $u_k(x)$ is the product of the full prime powers with exponent at least two.",
+      "id": "coprime-prime-power-split",
+      "lean_fragment": "let singleExponentFactor (x k : ℕ) : ℕ :=\n  let n := consecutiveProduct x k\n  Finset.prod (n.primeFactors.filter (fun p => n.factorization p = 1)) id\nlet repeatedPrimePowerFactor (x k : ℕ) : ℕ :=\n  let n := consecutiveProduct x k\n  Finset.prod (n.primeFactors.filter (fun p => 2 ≤ n.factorization p))\n    (fun p => p ^ n.factorization p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "B(x)=\\max\\{x,512-x\\}-1,\\qquad\nk_0(x)=\\max\\bigl(\\{0\\}\\cup\\{k:1\\le k\\le B(x),\\ u_k(x)\\le v_k(x)\\}\\bigr).",
+      "id": "finite-maximum",
+      "lean_fragment": "  let bound : ℕ := max x (512 - x) - 1\n  let threshold : ℕ :=\n    ((Finset.Icc 1 bound).filter\n      (fun k => repeatedPrimePowerFactor x k ≤ singleExponentFactor x k)).sup id",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "such that $u_k(x)>v_k(x)$ for every $k>k_0(x)$, with $x$ fixed. Find this threshold by proving that it equals the following finite maximum for every positive integer $x$.\n$$\nB(x)=\\max\\{x,512-x\\}-1,\\qquad\nk_0(x)=\\max\\bigl(\\{0\\}\\cup\\{k:1\\le k\\le B(x),\\ u_k(x)\\le v_k(x)\\}\\bigr).\n$$\nIn particular, prove that $0\\le k_0(x)\\le B(x)$.",
+      "id": "bound-and-strict-tail",
+      "lean_fragment": "  threshold ≤ bound ∧\n    (∀ k : ℕ, threshold < k → singleExponentFactor x k < repeatedPrimePowerFactor x k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Erdős asked for an estimate of the least nonnegative integer $k_0(x)$ such that $u_k(x)>v_k(x)$ for every $k>k_0(x)$, with $x$ fixed.",
+      "id": "least-threshold",
+      "lean_fragment": "    (∀ t : ℕ, (∀ k : ℕ, t < k → singleExponentFactor x k < repeatedPrimePowerFactor x k) →\n      threshold ≤ t)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c95cc3e3e3ac9913478b9b720b55705a04e7f2cf",
+  "reading": {
+    "en": {
+      "contribution": "The target gives a bounded finite search for the threshold. It selects the greatest length where strict dominance fails, uses zero when there is no failure, and requires a proof that this value works and is least.",
+      "credit": "Paul Erdős posed the threshold estimation question in his Spring 1985 article. The explicit search bound and finite maximum are supplied by this formalization.",
+      "motivation": "Erdős asked how well one can estimate the least length beyond which the repeated prime powers outweigh the primes occurring once, for each fixed positive starting integer.",
+      "statement": "For positive integers $x$ and $k$, write\n$$\nP(x,k)=\\prod_{i=1}^{k}(x+i)=u_k(x)v_k(x),\\qquad \\gcd(u_k(x),v_k(x))=1,\n$$\nwhere $v_k(x)$ is the product of primes with exponent exactly one in $P(x,k)$, and $u_k(x)$ is the product of the full prime powers with exponent at least two.\n\nErdős asked for an estimate of the least nonnegative integer $k_0(x)$ such that $u_k(x)>v_k(x)$ for every $k>k_0(x)$, with $x$ fixed. Find this threshold by proving that it equals the following finite maximum for every positive integer $x$.\n$$\nB(x)=\\max\\{x,512-x\\}-1,\\qquad\nk_0(x)=\\max\\bigl(\\{0\\}\\cup\\{k:1\\le k\\le B(x),\\ u_k(x)\\le v_k(x)\\}\\bigr).\n$$\nIn particular, prove that $0\\le k_0(x)\\le B(x)$.",
+      "title": "Erdős’s least length threshold for factor dominance in consecutive products"
+    },
+    "zh": {
+      "contribution": "本形式化给出有明确上界的有限搜索，选取使严格不等式失效的最大长度。若没有失效长度则取零，并要求证明所得阈值有效且最小。",
+      "credit": "保罗·埃尔德什在一九八五年春季刊行的论文中提出阈值估计问题。明确的搜索上界和有限最大值由本次形式化给出。",
+      "motivation": "埃尔德什问，固定一个正整数起点后，如何估计最小的长度阈值，使所有超过它的长度对应的重复素数幂乘积都严格大于仅出现一次的素数乘积。",
+      "statement": "对正整数 $x$ 和 $k$，写成\n$$\nP(x,k)=\\prod_{i=1}^{k}(x+i)=u_k(x)v_k(x),\\qquad \\gcd(u_k(x),v_k(x))=1.\n$$\n其中，$v_k(x)$ 是 $P(x,k)$ 中指数恰为一的素数之积，$u_k(x)$ 是指数至少为二的完整素数幂之积。\n\nErdős 问，固定 $x$ 后，如何估计使每个 $k>k_0(x)$ 都满足 $u_k(x)>v_k(x)$ 的最小非负整数 $k_0(x)$。求出这个阈值，证明对每个正整数 $x$，它都等于下列有限集合的最大值。\n$$\nB(x)=\\max\\{x,512-x\\}-1,\\qquad\nk_0(x)=\\max\\bigl(\\{0\\}\\cup\\{k:1\\le k\\le B(x),\\ u_k(x)\\le v_k(x)\\}\\bigr).\n$$\n特别地，证明 $0\\le k_0(x)\\le B(x)$。",
+      "title": "Erdős 关于连续整数乘积中因子大小关系的最小长度阈值"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-220445-EBCF-ErdosLengthThresholdForFactorDominance",
+  "review_scope": {
+    "boundary_cases": "The finite interval includes its last length, equality counts as failure, and an empty failure filter has supremum zero. Tail lengths begin strictly after the computed threshold.",
+    "correspondence": {
+      "conclusion": "The computed greatest failure is at most the explicit bound, satisfies the strict inequality at every later length, and is no larger than any other threshold having that property.",
+      "correspondence": "The equation twenty-one product and factors agree with the frozen definitions. The three Lean conjuncts assert the displayed bound, strict tail dominance and attained leastness.",
+      "definitions": "The positive consecutive product is split by prime multiplicity. The finite filter records failure of strict dominance and its natural number supremum records the last failure or zero.",
+      "hypotheses": "The positive starting value is universal. The tested lengths are positive by their interval or by exceeding a natural candidate, and the candidate thresholds are nonnegative.",
+      "reviewer": "site-review-4poyjjoY9KqvRH8kZVMLTXuIpC-byWIkIw7Lb_SxSg4",
+      "scope": "The target answers the fixed-start estimate by an explicit finite computation. The two neighboring consecutive product questions and the subsequent binomial coefficient conjecture have separate scopes.",
+      "source_statement": "Printed page 361 defines the factors at equation twenty-one and then asks to estimate the smallest length threshold for strict repeated-factor dominance at each fixed starting value."
+    },
+    "dependencies": "The target uses Mathlib definitions of prime factors, multiplicities, finite products and finite supremum. Proving the uniform tail estimate remains part of the proof obligation.",
+    "domains": "Starting values and tested lengths are positive integers. Candidate thresholds, the finite bound and the computed threshold are natural numbers, with zero permitted.",
+    "nonvacuity": "Every starting value has arbitrarily large lengths to test, and the conclusion asserts that the computed threshold actually satisfies the tail condition before it asserts leastness.",
+    "preparer": "site-publication-c95cc3e3e3ac9913478b9b720b55705a04e7f2cf",
+    "reviewer": "site-review-4poyjjoY9KqvRH8kZVMLTXuIpC-byWIkIw7Lb_SxSg4",
+    "source_sha256": "e1f5875b6ca47bc3d8d0a98f3443907b76fbee25d745833799329d5fbb0dfc00",
+    "target_digest": "f1305f10a4155d44a5bb4174a0ba8b5980c1a1cc31345003040e572501948308"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Rocky Mountain Journal of Mathematics, Spring 1985. Printed page 361, the question immediately after equation twenty-one.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the threshold estimation question. The finite search range given here is supplied for this formalization.",
+    "revision": "c95cc3e3e3ac9913478b9b720b55705a04e7f2cf",
+    "sha256": "e1f5875b6ca47bc3d8d0a98f3443907b76fbee25d745833799329d5fbb0dfc00"
+  },
+  "source_digest": "e1f5875b6ca47bc3d8d0a98f3443907b76fbee25d745833799329d5fbb0dfc00",
+  "sources": {
+    "README.md": {
+      "sha256": "e1f5875b6ca47bc3d8d0a98f3443907b76fbee25d745833799329d5fbb0dfc00"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet consecutiveProduct (x k : ℕ) : ℕ :=\n  Finset.prod (Finset.Icc 1 k) (fun i => x + i)\nlet singleExponentFactor (x k : ℕ) : ℕ :=\n  let n := consecutiveProduct x k\n  Finset.prod (n.primeFactors.filter (fun p => n.factorization p = 1)) id\nlet repeatedPrimePowerFactor (x k : ℕ) : ℕ :=\n  let n := consecutiveProduct x k\n  Finset.prod (n.primeFactors.filter (fun p => 2 ≤ n.factorization p))\n    (fun p => p ^ n.factorization p)\n∀ x : ℕ, 1 ≤ x →\n  let bound : ℕ := max x (512 - x) - 1\n  let threshold : ℕ :=\n    ((Finset.Icc 1 bound).filter\n      (fun k => repeatedPrimePowerFactor x k ≤ singleExponentFactor x k)).sup id\n  threshold ≤ bound ∧\n    (∀ k : ℕ, threshold < k → singleExponentFactor x k < repeatedPrimePowerFactor x k) ∧\n    (∀ t : ℕ, (∀ k : ℕ, t < k → singleExponentFactor x k < repeatedPrimePowerFactor x k) →\n      threshold ≤ t)\n)\n",
+    "state": "preparing",
+    "target_digest": "f1305f10a4155d44a5bb4174a0ba8b5980c1a1cc31345003040e572501948308"
+  },
+  "target_id": "proposition"
+}
