@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At length one the product has only the first factor. Length zero gives a harmless empty product in the helper and is excluded from every tested length.",
+      "clause": "product-index-and-domain",
+      "conclusion": "The consecutive product is exactly the integer on the left of equation twenty-one in the paper.",
+      "definitions": "The interval runs from one through the chosen length, so the first factor is the starting value plus one and the last factor is the starting value plus the length.",
+      "dependencies": "This clause uses natural number addition and finite interval products from Mathlib, with no external result assumed by the target.",
+      "hypotheses": "The manuscript requires a positive starting value and a positive length. Lean imposes the first at the outer quantifier and gets the second from the interval or the strict tail condition.",
+      "nonvacuity": "Every positive starting value admits length one and arbitrarily large lengths, and all factors in the relevant intervals are positive.",
+      "quantifiers": "The product is defined for each starting value and length. The outer quantifier fixes an arbitrary positive starting value before any length is tested.",
+      "scope_and_credit": "The consecutive product and its indexing come from Erdős on printed page 361. The name given to that product is notation for this formalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty prime filter contributes one. A prime of multiplicity two goes into the repeated factor with its square, and a prime of multiplicity one appears once in the other factor.",
+      "clause": "coprime-prime-power-split",
+      "conclusion": "Unique prime factorization gives the stated product and coprimality because the supports are disjoint. Lean fixes the two factors by these canonical definitions.",
+      "definitions": "The first filter sends a prime of multiplicity one to the squarefree factor. The second filter contributes the full power of every prime of multiplicity at least two.",
+      "dependencies": "Interpreting the displayed identity and coprimality uses unique prime factorization of positive integers. Neither identity is an extra hypothesis or a separate conclusion in the Lean target.",
+      "hypotheses": "The consecutive product is positive. Every member of its prime factor set has positive multiplicity, so the two predicates exhaust that set.",
+      "nonvacuity": "At starting value one and length one the single-exponent factor is two and the repeated factor is one. At starting value three and length one the factors are one and four, respectively.",
+      "quantifiers": "For every prime divisor of the same consecutive product, its multiplicity decides which of the two factors receives its full contribution.",
+      "scope_and_credit": "Equation twenty-one specifies the coprime split and the exponent condition. The explicit factorization filters implement those conditions with Mathlib definitions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality of the factors counts as failure. A failure at the upper endpoint is included, and an empty filter gives threshold zero.",
+      "clause": "finite-maximum",
+      "conclusion": "The Lean supremum is the displayed maximum of zero and the retained lengths. The subtraction truncated in Lean yields the same bound since a negative second argument would lose to the positive first argument.",
+      "definitions": "The filter retains precisely the failures of strict repeated-factor dominance. Natural number supremum gives the greatest retained length, with zero as its empty value.",
+      "dependencies": "The formula uses the finite interval, decidable natural number comparison and finite supremum. Its adequacy as a global search range is an obligation of the tail clause.",
+      "hypotheses": "Starting values and the bound are natural numbers. The starting value is at least one, and this condition ensures the maximum before subtracting one is positive.",
+      "nonvacuity": "Starting value one has a failure at length one and its finite interval includes that length. The supplied range is therefore tested against an actual failure for at least one starting value.",
+      "quantifiers": "For each fixed positive starting value, the finite filter ranges over every positive length through the bound, with both endpoints included when the interval is nonempty.",
+      "scope_and_credit": "The constant and the finite search formula are supplied by the formalization. Erdős posed the estimate for the least threshold immediately after equation twenty-one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The condition imposes no strict inequality at the threshold itself. The first tested length is its successor, and when the threshold is zero every positive length is tested.",
+      "clause": "bound-and-strict-tail",
+      "conclusion": "The first conjunct gives the upper bound and the natural number type gives the lower bound. The second conjunct requires strict repeated-factor dominance for the entire tail.",
+      "definitions": "The displayed threshold is the last failure or zero. Strict comparison reads from the exponent-one factor to the repeated prime-power factor in Lean.",
+      "dependencies": "The tail beyond the search bound requires a uniform argument in the starting value. The implementation gives a mathematical estimate, which must be formalized as part of a Lean solution.",
+      "hypotheses": "The starting value is positive and the tested length is strictly above the nonnegative threshold. Consequently every tested length is positive.",
+      "nonvacuity": "There are always lengths greater than the threshold. The target requires dominance even for lengths beyond the search interval, where the finite filter provides no comparison.",
+      "quantifiers": "For the same fixed starting value, every natural length strictly greater than the computed threshold is covered, including lengths above the finite search bound.",
+      "scope_and_credit": "Erdős specifies the direction and strict tail for each fixed starting value. The explicit bound is the formalization's quantitative answer to his question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the computed threshold is zero, minimality follows from the candidate's type. If it is positive, failure at that length rules out every smaller candidate.",
+      "clause": "least-threshold",
+      "conclusion": "This conjunct gives minimality, and the preceding tail conjunct shows the computed value itself qualifies. Together they characterize the unique least threshold.",
+      "definitions": "A candidate qualifies precisely when it has the same strict tail property as the computed threshold. Least means being at most every qualifying candidate.",
+      "dependencies": "Minimality uses the greatest failing length when there is one, and natural number nonnegativity when the filter is empty. Admissibility comes from the separate tail conjunct.",
+      "hypotheses": "Candidate thresholds are nonnegative, including zero. Any length tested against a candidate is automatically positive because it must exceed that candidate.",
+      "nonvacuity": "Once the tail conjunct is proved, the computed threshold is itself a qualifying candidate. The minimality property therefore describes an attained least value.",
+      "quantifiers": "With the starting value fixed, quantify over every natural candidate threshold. For each candidate, test all lengths strictly above that candidate before comparing it with the computed threshold.",
+      "scope_and_credit": "The word smallest in the paragraph after equation twenty-one supplies this obligation. The adjacent fixed-length conjecture and the uniqueness conjecture have distinct quantifiers.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2ce06c8e6f0a61cafe98453ededae4a0bf5121b9893c0ebfefa1dd346c3d1cfd",
+  "repository": "lean4human/L4H-20261211-220445-EBCF-ErdosLengthThresholdForFactorDominance",
+  "reviewer_operation": "site-review-4poyjjoY9KqvRH8kZVMLTXuIpC-byWIkIw7Lb_SxSg4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original scan at printed page 361 supplies the consecutive product, coprime factor split, fixed starting value, strict direction and least-threshold question. The frozen manuscript states a particular quantitative answer by a finite bound and a last-failure formula. The Lean definitions implement both factors and the finite search, and the conjunction requires the bound, all later strict inequalities and minimality. The paper's other questions have distinct scopes. Erdős receives credit for the question and the formalization supplies the bound.",
+  "source_digest": "e1f5875b6ca47bc3d8d0a98f3443907b76fbee25d745833799329d5fbb0dfc00",
+  "target_id": "proposition"
+}
