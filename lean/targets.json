@@ -24,6 +24,30 @@
           "value": "对每个正整数起点，在有明确上界的有限范围内找出最后一个使严格不等式失效的长度，从而确定最小长度阈值。"
         }
       },
+      "review": {
+        "boundary_cases": "The finite interval includes its last length, equality counts as failure, and an empty failure filter has supremum zero. Tail lengths begin strictly after the computed threshold.",
+        "correspondence": {
+          "conclusion": "The computed greatest failure is at most the explicit bound, satisfies the strict inequality at every later length, and is no larger than any other threshold having that property.",
+          "correspondence": "The equation twenty-one product and factors agree with the frozen definitions. The three Lean conjuncts assert the displayed bound, strict tail dominance and attained leastness.",
+          "definitions": "The positive consecutive product is split by prime multiplicity. The finite filter records failure of strict dominance and its natural number supremum records the last failure or zero.",
+          "hypotheses": "The positive starting value is universal. The tested lengths are positive by their interval or by exceeding a natural candidate, and the candidate thresholds are nonnegative.",
+          "reviewer": "site-review-4poyjjoY9KqvRH8kZVMLTXuIpC-byWIkIw7Lb_SxSg4",
+          "scope": "The target answers the fixed-start estimate by an explicit finite computation. The two neighboring consecutive product questions and the subsequent binomial coefficient conjecture have separate scopes.",
+          "source_statement": "Printed page 361 defines the factors at equation twenty-one and then asks to estimate the smallest length threshold for strict repeated-factor dominance at each fixed starting value."
+        },
+        "dependencies": "The target uses Mathlib definitions of prime factors, multiplicities, finite products and finite supremum. Proving the uniform tail estimate remains part of the proof obligation.",
+        "domains": "Starting values and tested lengths are positive integers. Candidate thresholds, the finite bound and the computed threshold are natural numbers, with zero permitted.",
+        "evidence": {
+          "audit_sha256": "475342354b7ec45e5ab0efa2d1cacca9daf4ca3631e515c60e3391ab0a78a86f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2ce06c8e6f0a61cafe98453ededae4a0bf5121b9893c0ebfefa1dd346c3d1cfd"
+        },
+        "nonvacuity": "Every starting value has arbitrarily large lengths to test, and the conclusion asserts that the computed threshold actually satisfies the tail condition before it asserts leastness.",
+        "preparer": "site-publication-c95cc3e3e3ac9913478b9b720b55705a04e7f2cf",
+        "reviewer": "site-review-4poyjjoY9KqvRH8kZVMLTXuIpC-byWIkIw7Lb_SxSg4",
+        "source_sha256": "e1f5875b6ca47bc3d8d0a98f3443907b76fbee25d745833799329d5fbb0dfc00",
+        "target_digest": "f1305f10a4155d44a5bb4174a0ba8b5980c1a1cc31345003040e572501948308"
+      },
       "source": {
         "authors": [
           "Paul Erdős"
@@ -34,7 +58,7 @@
         "revision": "c95cc3e3e3ac9913478b9b720b55705a04e7f2cf",
         "sha256": "e1f5875b6ca47bc3d8d0a98f3443907b76fbee25d745833799329d5fbb0dfc00"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f1305f10a4155d44a5bb4174a0ba8b5980c1a1cc31345003040e572501948308"
     }
   }
