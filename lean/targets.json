@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-220445-EBCF-ErdosLengthThresholdForFactorDominance",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For positive integers $x$ and $k$, write\n$$\nP(x,k)=\\prod_{i=1}^{k}(x+i)=u_k(x)v_k(x),\\qquad \\gcd(u_k(x),v_k(x))=1,\n$$\nwhere $v_k(x)$ is the product of primes with exponent exactly one in $P(x,k)$, and $u_k(x)$ is the product of the full prime powers with exponent at least two.\n\nErdős asked for an estimate of the least nonnegative integer $k_0(x)$ such that $u_k(x)>v_k(x)$ for every $k>k_0(x)$, with $x$ fixed. Find this threshold by proving that it equals the following finite maximum for every positive integer $x$.\n$$\nB(x)=\\max\\{x,512-x\\}-1,\\qquad\nk_0(x)=\\max\\bigl(\\{0\\}\\cup\\{k:1\\le k\\le B(x),\\ u_k(x)\\le v_k(x)\\}\\bigr).\n$$\nIn particular, prove that $0\\le k_0(x)\\le B(x)$.",
+          "title": "Erdős’s least length threshold for factor dominance in consecutive products",
+          "value": "Determines the least length threshold for each positive starting integer by finding the last failure in an explicitly bounded finite range."
+        },
+        "zh": {
+          "statement": "对正整数 $x$ 和 $k$，写成\n$$\nP(x,k)=\\prod_{i=1}^{k}(x+i)=u_k(x)v_k(x),\\qquad \\gcd(u_k(x),v_k(x))=1.\n$$\n其中，$v_k(x)$ 是 $P(x,k)$ 中指数恰为一的素数之积，$u_k(x)$ 是指数至少为二的完整素数幂之积。\n\nErdős 问，固定 $x$ 后，如何估计使每个 $k>k_0(x)$ 都满足 $u_k(x)>v_k(x)$ 的最小非负整数 $k_0(x)$。求出这个阈值，证明对每个正整数 $x$，它都等于下列有限集合的最大值。\n$$\nB(x)=\\max\\{x,512-x\\}-1,\\qquad\nk_0(x)=\\max\\bigl(\\{0\\}\\cup\\{k:1\\le k\\le B(x),\\ u_k(x)\\le v_k(x)\\}\\bigr).\n$$\n特别地，证明 $0\\le k_0(x)\\le B(x)$。",
+          "title": "Erdős 关于连续整数乘积中因子大小关系的最小长度阈值",
+          "value": "对每个正整数起点，在有明确上界的有限范围内找出最后一个使严格不等式失效的长度，从而确定最小长度阈值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Rocky Mountain Journal of Mathematics, Spring 1985. Printed page 361, the question immediately after equation twenty-one.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős posed the threshold estimation question. The finite search range given here is supplied for this formalization.",
+        "revision": "c95cc3e3e3ac9913478b9b720b55705a04e7f2cf",
+        "sha256": "e1f5875b6ca47bc3d8d0a98f3443907b76fbee25d745833799329d5fbb0dfc00"
+      },
+      "state": "preparing",
+      "target_digest": "f1305f10a4155d44a5bb4174a0ba8b5980c1a1cc31345003040e572501948308"
+    }
+  }
 }
